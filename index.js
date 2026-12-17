@@ -10,7 +10,7 @@
 
 import http from "node:http"
 import { Bot, webhookCallback } from "grammy"
-import { registerCommands } from "./src/commands.js"
+import { registerCommands, startPromotions } from "./src/commands.js"
 
 const token = process.env.TELEGRAM_BOT_TOKEN
 if (!token) {
@@ -22,6 +22,7 @@ const mode = (process.env.TELEGRAM_MODE || "polling").trim().toLowerCase()
 const bot = new Bot(token)
 
 registerCommands(bot)
+startPromotions(bot)
 
 bot.catch((err) => {
   console.error("[bot] error while handling an update:", err.error ?? err)
