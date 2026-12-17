@@ -1,8 +1,15 @@
-
 import fs from "node:fs"
 
 const SUBSCRIBERS_FILE = "./subscribers.json"
 const PROMO_INTERVAL = 30 * 60 * 1000
+const GROUP_CHAT_ID = -5517336589
+
+const PROMO_MESSAGE = `🔥 CC FULL 🔥
+
+Temos novidades e promoções!
+
+👉 Entra no nosso grupo:
+https://t.me/+WfPZDXnNLdw1YWZk`
 
 function loadSubscribers() {
   try {
@@ -22,6 +29,10 @@ export function registerCommands(bot) {
   })
 
   bot.command("subscribe", async (ctx) => {
+    if (ctx.chat.type !== "private") {
+      return ctx.reply("Para receber promoções privadas, envia /subscribe numa conversa privada com o bot.")
+    }
+
     const ids = loadSubscribers()
     const chatId = ctx.chat.id
 
@@ -52,14 +63,14 @@ export function registerCommands(bot) {
 
 export function startPromotions(bot) {
   setInterval(async () => {
-    for (const chatId of loadSubscribers()) {
+    const destinations = [...new Set([GROUP_CHAT_ID, ...loadSubscribers()])]
+
+    for (const chatId of destinations) {
       try {
-        await bot.api.sendMessage(
-          chatId,
-          "🔥 CC FULL 🔥\n\nTemos novidades e promoções!\n\n👉 Entra no nosso grupo:\nhttps://t.me/+WfPZDXnNLdw1YWZk"
-        )
+        await bot.api.sendMessage(chatId, PROMO_MESSAGE)
+        console.log(`[promo] enviada para ${chatId}`)
       } catch (error) {
-        console.error("Erro ao enviar promoção:", error)
+        console.error(`[promo] erro ao enviar para ${chatId}:`, error)
       }
     }
   }, PROMO_INTERVAL)
