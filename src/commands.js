@@ -1,24 +1,20 @@
-// Your bot's behaviour. Add commands here; grammY's docs (grammy.dev) cover
-// keyboards, sessions, files, inline queries and everything else.
-
-import { InlineKeyboard } from "grammy"
 
 export function registerCommands(bot) {
-  bot.command("start", (ctx) =>
-    ctx.reply(`Hi ${ctx.from?.first_name ?? "there"}. I am alive and hosted on FadeHost. Send /help to see what I can do.`, {
-      reply_markup: new InlineKeyboard().text("Ping me", "ping"),
-    }),
-  )
+  const mensagem = "🔥 CC FULL: QUEM TIVER INTERESSADO CHAME OS ADMS NO PRIVADO 🔥";
 
-  bot.command("help", (ctx) =>
-    ctx.reply(["Commands:", "/start  say hello", "/help   this list", "/ping   check I am awake", "/id     show chat and user ids", "", "Send me any text and I echo it back."].join("\n")),
-  )
+  const foto = "./b57e0f8a-ed8b-40c6-94a1-0a4b8b7e9311.png";
 
-  bot.command("ping", (ctx) => ctx.reply("pong"))
+  setInterval(async () => {
+    try {
+      await bot.api.sendPhoto(
+        process.env.TELEGRAM_GROUP_ID,
+        foto,
+        { caption: mensagem }
+      );
 
-  bot.command("id", (ctx) => ctx.reply(`Chat id: ${ctx.chat.id}\nYour id: ${ctx.from?.id ?? "unknown"}`))
-
-  bot.callbackQuery("ping", (ctx) => ctx.answerCallbackQuery({ text: "pong" }))
-
-  bot.on("message:text", (ctx) => ctx.reply(ctx.message.text))
+      console.log("Foto automática enviada!");
+    } catch (error) {
+      console.error("Erro ao enviar foto:", error.message);
+    }
+  }, 10 * 60 * 1000);
 }
