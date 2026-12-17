@@ -56,7 +56,7 @@ export function startPromotions(bot) {
       try {
         await bot.api.sendMessage(
           chatId,
-          "🔥 CC FULL 🔥\n\nTemos novidades e promoções!\nEnvia mensagem para saber mais."
+          "🔥 CC FULL 🔥\n\nTemos novidades e promoções!\n\n👉 Entra no nosso grupo:\nhttps://t.me/+WfPZDXnNLdw1YWZk"
         )
       } catch (error) {
         console.error("Erro ao enviar promoção:", error)
